@@ -68,3 +68,5 @@ next-env.d.ts
 advisor-plans/
 .zcodeignore
 agents.md
+_bmad-output/*
+_bmad/*

@@ -1,0 +1,27 @@
+.glassDialog {
+  box-sizing: border-box;
+  max-width: calc(100vw - 1rem);
+  max-height: calc(100dvh - 1rem);
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  overscroll-behavior: contain;
+  background: color-mix(in oklch, var(--background) 75%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.portraitDialog {
+  width: auto;
+  aspect-ratio: 9 / 16;
+}
+
+.naturalImage {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 2rem);
+  object-fit: contain;
+}
+
+:global(html.dark) .glassDialog {
+  border-color: rgba(255, 255, 255, 0.32);
+}
