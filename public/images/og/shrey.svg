@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#101827"/>
+  <path d="M0 420C210 370 290 465 500 410S860 335 1200 405V630H0Z" fill="#244b78"/>
+  <path d="M0 490C220 425 385 520 600 465S970 410 1200 470V630H0Z" fill="#3774ab"/>
+  <text x="80" y="265" fill="#fff" font-family="Arial, sans-serif" font-weight="700" font-size="78">Shrey Tripathi</text>
+  <text x="84" y="323" fill="#c9dbeb" font-family="Arial, sans-serif" font-size="30">Full stack developer · AI projects</text>
+</svg>

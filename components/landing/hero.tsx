@@ -174,7 +174,7 @@ export function Hero() {
               {heroConfig.highlightedPhrases[0]}
             </span>{" "}
             <span className="whitespace-nowrap">
-              in {heroConfig.highlightedPhrases[1]}
+              and {heroConfig.highlightedPhrases[1]}
             </span>
             {headlineAfter}
           </h1>

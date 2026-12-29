@@ -11,44 +11,22 @@ import {
   type ReactNode,
 } from "react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { GeminiBrandIcon } from "@/components/ai/provider-icons";
 import { SiteSticker } from "@/components/shared/site-sticker";
 import { footerClientConfig as footerConfig } from "@/config/site-client";
-import X from "@/public/x-icon";
 import styles from "./footer-scene.module.css";
-
-const footerFriends = [
-  {
-    name: "Subhasish",
-    href: "https://subhasishrath.in/",
-    favicon: "https://subhasishrath.in/profile.png",
-    fallback: "S",
-  },
-  {
-    name: "Shreya",
-    href: "https://shreyakumar.vercel.app/",
-    favicon: "https://shreyakumar.vercel.app/favicon.ico?favicon.0b3bf435.ico",
-    fallback: "S",
-  },
-] as const;
 
 const footerSocialLinks = [
   {
     label: "GitHub",
-    href: "https://github.com/sumandey7684",
+    href: "https://github.com/Your-Voldemort",
     icon: "github",
   },
   {
     label: "LinkedIn",
-    href: "https://linkedin.com/in/sumandey7684",
+    href: "https://linkedin.com/in/shrey-tripathi",
     icon: "linkedin",
-  },
-  {
-    label: "X",
-    href: "https://x.com/sumxnnn",
-    icon: "x",
   },
 ] as const;
 
@@ -78,40 +56,6 @@ function LinkedInIcon({ className }: { className?: string }) {
   );
 }
 
-function FooterFriends() {
-  return (
-    <div className="inline-flex h-9 max-w-full items-center gap-2 rounded-full bg-secondary px-3 text-xs font-medium text-muted-foreground ring-1 ring-inset ring-border">
-      <span className="whitespace-nowrap">Some Cool Friends I Am Lucky to Have</span>
-      <span className="inline-flex shrink-0 items-center gap-1.5">
-        {footerFriends.map((friend) => (
-          <a
-            key={friend.name}
-            href={friend.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${friend.name}'s portfolio`}
-            className="inline-flex size-5 items-center justify-center overflow-hidden rounded-full bg-muted text-[10px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <Image
-              src={friend.favicon}
-              alt=""
-              width={20}
-              height={20}
-              onError={(event) => {
-                event.currentTarget.style.display = "none";
-                event.currentTarget.nextElementSibling?.removeAttribute("hidden");
-              }}
-            />
-            <span aria-hidden="true" hidden>
-              {friend.fallback}
-            </span>
-          </a>
-        ))}
-      </span>
-    </div>
-  );
-}
-
 function FooterSocialLinks() {
   return (
     <div className="inline-flex h-9 items-center gap-0.5 rounded-full bg-secondary px-2 ring-1 ring-inset ring-border">
@@ -126,10 +70,8 @@ function FooterSocialLinks() {
         >
           {link.icon === "github" ? (
             <GitHubIcon className="size-4" />
-          ) : link.icon === "linkedin" ? (
-            <LinkedInIcon className="size-4" />
           ) : (
-            <X size={16} color="currentColor" className="size-4" />
+            <LinkedInIcon className="size-4" />
           )}
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
@@ -377,13 +319,6 @@ export function FooterScene({ children, lastUpdated }: { children: ReactNode; la
           {children}
           <FooterSocialLinks />
           <FooterAskAIButton onOpen={handleOpenChat} />
-        </div>
-        <div
-          data-reveal=""
-          className={`${styles.item} mt-4 flex items-center justify-center`}
-          style={{ "--item-delay": "640ms" } as CSSProperties}
-        >
-          <FooterFriends />
         </div>
         <div
           data-reveal=""

@@ -5,29 +5,29 @@ import type {
   TrazoColophonConfig,
 } from "@/config/types";
 
-export const siteUrl = "https://sumandey.in";
+export const siteUrl = "https://your-voldemort.xyz";
 
 export const personalClientConfig: PersonalInfo = {
-  fullName: "Suman Dey",
-  firstName: "Suman",
+  fullName: "Shrey Tripathi",
+  firstName: "Shrey",
   avatar: {
     src: "/images/profile-mascot-sticker.webp",
-    alt: "Paper-cut sticker of Suman's spiky-haired avatar",
-    fallback: "SD",
+    alt: "Paper-cut avatar illustration",
+    fallback: "ST",
   },
   location: {
-    label: "Bhubaneswar, Odisha, India",
+    label: "Lucknow, Uttar Pradesh, India",
     timeZone: "Asia/Kolkata",
   },
-  githubUsername: "sumandey7684",
-  leetcodeUsername: "suman_dey",
-  tufUsername: "sumandey911",
+  githubUsername: "Your-Voldemort",
+  leetcodeUsername: "",
+  tufUsername: "",
 };
 
 export const bannerClientConfig: PortfolioConfig["banner"] = {
   imageSrc: "/images/profile-banner-cutout.webp",
   imageAlt: "Paper cutouts of a keyboard, notebook, paper plane, and coffee cup",
-  openSourceUrl: "https://github.com/sumandey7684/sumandey.in",
+  openSourceUrl: "https://github.com/Your-Voldemort/your-voldemort.xyz",
   openSourceTooltip: "This project is open source!",
   themeToggleLabel: "Toggle theme",
   themeShortcut: "D",

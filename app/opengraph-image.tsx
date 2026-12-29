@@ -1,6 +1,7 @@
 import { siteConfig } from "@/config/site";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import sharp from "sharp";
 
 export const runtime = "nodejs";
 export const alt = siteConfig.meta.ogImage.alt;
@@ -9,10 +10,11 @@ export const contentType = "image/png";
 
 export default async function Image() {
   const artwork = await readFile(
-    path.join(process.cwd(), "public/images/og/new.png"),
+    path.join(process.cwd(), "public/images/og/shrey.svg"),
   );
 
-  return new Response(new Uint8Array(artwork), {
+  const image = await sharp(artwork).png().toBuffer();
+  return new Response(new Uint8Array(image), {
     headers: { "Content-Type": contentType },
   });
 }

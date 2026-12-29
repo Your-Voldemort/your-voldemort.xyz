@@ -2,12 +2,12 @@ import { PeaceHandSticker } from "@/components/shared/site-sticker";
 import type { HeroConfig } from "@/config/types";
 
 export const heroConfig: HeroConfig = {
-  greeting: "Suman Dey",
+  greeting: "Shrey Tripathi",
   waveEmoji: PeaceHandSticker,
   headlineBefore: "I build",
-  highlightedPhrases: ["software", "public"],
+  highlightedPhrases: ["web apps", "AI tools"],
   headlineAfter: ".",
   description:
-    "Most days, I'm turning rough ideas into software people use, figuring out the messy parts, and sharing what I learn along the way.",
-  descriptionHighlight: "sharing",
+    "I build full-stack applications, design thoughtful interfaces, and explore what AI agents can make possible.",
+  descriptionHighlight: "full-stack applications",
 };
