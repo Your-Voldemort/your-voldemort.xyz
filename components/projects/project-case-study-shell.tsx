@@ -24,10 +24,12 @@ export function ProjectCaseStudyBody({
 
   return (
     <div className="space-y-6">
-      <ProjectHeroVisualFrame
-        heroVisual={caseStudy?.heroVisual}
-        projectTitle={project.title}
-      />
+      {caseStudy?.heroVisual ? (
+        <ProjectHeroVisualFrame
+          heroVisual={caseStudy.heroVisual}
+          projectTitle={project.title}
+        />
+      ) : null}
 
       <ProjectOverviewMeta project={project} caseStudy={caseStudy} />
 
