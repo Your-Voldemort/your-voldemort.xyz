@@ -4,6 +4,7 @@ import {
   incrementVisitorCounter,
   recordVisitorEvent,
 } from "@/lib/visitor-counter/database";
+import { readVisitorLocation } from "@/lib/visitor-counter/location";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -40,9 +41,10 @@ export async function POST(request: NextRequest): Promise<Response> {
     }
 
     try {
-      await recordVisitorEvent(visitorHash);
+      await recordVisitorEvent(visitorHash, readVisitorLocation(request.headers));
     } catch {
       // Analytics history must not break the existing counter response.
+      console.error("Visitor analytics event could not be recorded; check the database schema.");
     }
 
     const response = NextResponse.json(

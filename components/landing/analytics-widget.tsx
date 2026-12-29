@@ -14,7 +14,7 @@ const numberFormatter = new Intl.NumberFormat("en-US");
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   month: "short",
   day: "numeric",
-  timeZone: "UTC",
+  timeZone: "Asia/Kolkata",
 });
 
 function formatNumber(value: number) {
@@ -22,11 +22,11 @@ function formatNumber(value: number) {
 }
 
 function formatDate(value: string) {
-  return dateFormatter.format(new Date(`${value}T00:00:00.000Z`));
+  return dateFormatter.format(new Date(`${value}T00:00:00+05:30`));
 }
 
 async function fetchAnalytics(signal: AbortSignal) {
-  const response = await fetch("/api/analytics?range=30", {
+  const response = await fetch("/api/analytics?range=7", {
     cache: "no-store",
     headers: { Accept: "application/json" },
     signal,
@@ -79,10 +79,11 @@ function VisitorsChart({ data }: { data: NeonAnalyticsSnapshot["daily"] }) {
   return (
     <div className="text-blue-600 dark:text-blue-300">
       <svg
-        className="h-auto w-full overflow-visible"
+        className="h-[220px] w-full overflow-visible sm:h-[280px]"
+        preserveAspectRatio="none"
         viewBox={`0 0 ${width} ${height}`}
         role="img"
-        aria-label="Visitors per day for the last 30 UTC days"
+        aria-label="Daily unique visitors for the last 7 days"
       >
         <defs>
           <pattern id="analytics-widget-dots" width="9" height="9" patternUnits="userSpaceOnUse">
@@ -204,7 +205,7 @@ export function AnalyticsWidget() {
         id="analytics-widget-title"
         className="section-heading"
       >
-        This site, last 30 days
+        Visitors
       </h2>
 
       {state.status === "loading" && (
@@ -255,8 +256,11 @@ export function AnalyticsWidget() {
             />
           </div>
 
-          <div className="border-t border-border px-4 py-5 sm:px-7 sm:py-6">
-            <div className="mb-5 text-sm text-muted-foreground">Visitors per day</div>
+          <div className="border-t border-border px-4 py-5 sm:px-7 sm:py-6 lg:min-h-[360px]">
+            <div className="mb-2 text-sm text-muted-foreground">Visitors, last 7 days</div>
+            <p className="mb-5 text-3xl font-medium tabular-nums text-foreground">
+              {formatNumber(state.data.rangeVisitors)}
+            </p>
             <VisitorsChart data={state.data.daily} />
           </div>
         </div>

@@ -228,7 +228,7 @@ const FooterEarth = dynamic(
   { ssr: false },
 );
 
-export function FooterScene({ children }: { children: ReactNode }) {
+export function FooterScene({ children, lastUpdated }: { children: ReactNode; lastUpdated: string | null }) {
   const stackRef = useRef<HTMLDivElement>(null);
   const earthStageRef = useRef<HTMLDivElement>(null);
   const earthParallaxRef = useRef<HTMLDivElement>(null);
@@ -384,6 +384,15 @@ export function FooterScene({ children }: { children: ReactNode }) {
           style={{ "--item-delay": "640ms" } as CSSProperties}
         >
           <FooterFriends />
+        </div>
+        <div
+          data-reveal=""
+          className={`${styles.item} mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center font-mono text-[10px] text-muted-foreground`}
+          style={{ "--item-delay": "800ms" } as CSSProperties}
+        >
+          {lastUpdated && <span>Last deployed: {lastUpdated} IST</span>}
+          <a href="https://github.com/Your-Voldemort/your-voldemort.xyz" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">Source</a>
+          <a href="https://github.com/sumandey7684/sumandey.in" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">Inspired by</a>
         </div>
       </div>
 

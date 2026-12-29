@@ -42,7 +42,17 @@ export async function GET(request: NextRequest) {
       // Keep analytics available while showing the counter as unavailable.
     }
 
-    const response: NeonAnalyticsSnapshot = { ...data, lifetimeVisits };
+    const response: NeonAnalyticsSnapshot = {
+      rangeDays: data.rangeDays,
+      timezone: data.timezone,
+      since: data.since,
+      until: data.until,
+      uniqueVisitors: data.uniqueVisitors,
+      rangeVisitors: data.rangeVisitors,
+      todayVisitors: data.todayVisitors,
+      daily: data.daily,
+      lifetimeVisits,
+    };
     return NextResponse.json(response, {
       headers: {
         "Cache-Control": "no-store, no-cache, max-age=0, must-revalidate",

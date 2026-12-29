@@ -1,5 +1,8 @@
 import { neon } from "@neondatabase/serverless";
-import type { NeonAnalyticsSnapshot } from "@/lib/visitor-counter/types";
+import type { NeonAnalyticsSnapshot, NeonLatestVisit } from "@/lib/visitor-counter/types";
+import type { VisitorEventLocation } from "@/lib/visitor-counter/location";
+
+const analyticsTimezone = "Asia/Kolkata" as const;
 
 let sql: ReturnType<typeof neon> | undefined;
 
@@ -38,6 +41,15 @@ export async function initializeVisitorCounter() {
   `;
 
   await query`
+    ALTER TABLE portfolio_visitor_events
+      ADD COLUMN IF NOT EXISTS location_city TEXT,
+      ADD COLUMN IF NOT EXISTS location_region TEXT,
+      ADD COLUMN IF NOT EXISTS location_country TEXT,
+      ADD COLUMN IF NOT EXISTS latitude DOUBLE PRECISION,
+      ADD COLUMN IF NOT EXISTS longitude DOUBLE PRECISION
+  `;
+
+  await query`
     CREATE INDEX IF NOT EXISTS portfolio_visitor_events_visitor_time_idx
       ON portfolio_visitor_events (visitor_hash, visited_at)
   `;
@@ -71,13 +83,43 @@ export async function incrementVisitorCounter() {
   return rows[0]?.count ?? null;
 }
 
-export async function recordVisitorEvent(visitorHash: string) {
+export async function recordVisitorEvent(visitorHash: string, location: VisitorEventLocation) {
   const query = getSql();
 
   await query`
-    INSERT INTO portfolio_visitor_events (visitor_hash)
-    VALUES (${visitorHash})
+    INSERT INTO portfolio_visitor_events (
+      visitor_hash, location_city, location_region, location_country, latitude, longitude
+    )
+    VALUES (${visitorHash}, ${location.city}, ${location.region},
+      ${location.country}, ${location.latitude}, ${location.longitude})
   `;
+}
+
+export async function readLatestVisitorLocation(): Promise<NeonLatestVisit | null> {
+  const query = getSql();
+  const rows = (await query`
+    SELECT location_city, location_region, location_country, latitude, longitude, visited_at
+    FROM portfolio_visitor_events
+    ORDER BY visited_at DESC, id DESC
+    LIMIT 1
+  `) as Array<{
+    location_city: string | null;
+    location_region: string | null;
+    location_country: string | null;
+    latitude: number | string | null;
+    longitude: number | string | null;
+    visited_at: Date | string;
+  }>;
+  const latest = rows[0];
+  if (!latest) return null;
+  return {
+    city: latest.location_city,
+    region: latest.location_region,
+    country: latest.location_country,
+    latitude: latest.latitude === null ? null : Number(latest.latitude),
+    longitude: latest.longitude === null ? null : Number(latest.longitude),
+    visitedAt: new Date(latest.visited_at).toISOString(),
+  };
 }
 
 function toSafeCount(value: number | string | bigint | null | undefined) {
@@ -90,8 +132,10 @@ export async function readNeonAnalytics(
 ): Promise<Omit<NeonAnalyticsSnapshot, "lifetimeVisits">> {
   const query = getSql();
   const now = new Date();
+  const indiaOffset = 330 * 60_000;
+  const localNow = new Date(now.getTime() + indiaOffset);
   const todayStart = new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()),
+    Date.UTC(localNow.getUTCFullYear(), localNow.getUTCMonth(), localNow.getUTCDate()) - indiaOffset,
   );
   const since = new Date(todayStart);
   since.setUTCDate(since.getUTCDate() - (rangeDays - 1));
@@ -101,15 +145,16 @@ export async function readNeonAnalytics(
       SELECT
         COUNT(DISTINCT visitor_hash)::BIGINT AS unique_visitors,
         COUNT(DISTINCT visitor_hash) FILTER (
-          WHERE visited_at >= ${todayStart}
+          WHERE visited_at >= ${since} AND visited_at <= ${now}
+        )::BIGINT AS range_visitors,
+        COUNT(DISTINCT visitor_hash) FILTER (
+          WHERE visited_at >= ${todayStart} AND visited_at <= ${now}
         )::BIGINT AS today_visitors
       FROM portfolio_visitor_events
-      WHERE visited_at >= ${since}
-        AND visited_at <= ${now}
     `,
     query`
       SELECT
-        (visited_at AT TIME ZONE 'UTC')::DATE::TEXT AS date,
+        (visited_at AT TIME ZONE ${analyticsTimezone})::DATE::TEXT AS date,
         COUNT(DISTINCT visitor_hash)::BIGINT AS visitors
       FROM portfolio_visitor_events
       WHERE visited_at >= ${since}
@@ -121,6 +166,7 @@ export async function readNeonAnalytics(
 
   const totals = (totalsRows as Array<{
     unique_visitors?: number | string | bigint;
+    range_visitors?: number | string | bigint;
     today_visitors?: number | string | bigint;
   }>)[0];
   const rowsByDate = new Map(
@@ -131,16 +177,17 @@ export async function readNeonAnalytics(
   const daily = Array.from({ length: rangeDays }, (_, index) => {
     const date = new Date(since);
     date.setUTCDate(date.getUTCDate() + index);
-    const key = date.toISOString().slice(0, 10);
+    const key = new Date(date.getTime() + indiaOffset).toISOString().slice(0, 10);
     return { date: key, visitors: rowsByDate.get(key) ?? 0 };
   });
 
   return {
     rangeDays,
-    timezone: "UTC",
+    timezone: analyticsTimezone,
     since: since.toISOString(),
     until: now.toISOString(),
     uniqueVisitors: toSafeCount(totals?.unique_visitors),
+    rangeVisitors: toSafeCount(totals?.range_visitors),
     todayVisitors: toSafeCount(totals?.today_visitors),
     daily,
   };
