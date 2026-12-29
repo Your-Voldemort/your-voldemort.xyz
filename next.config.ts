@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 // <!-- next-upgrade: security; path="." -->
 const isDev = process.env.NODE_ENV === "development";
+const realtimeOrigin = process.env.NEON_REALTIME_URL
+  ? new URL(process.env.NEON_REALTIME_URL).origin.replace(/^http/, "ws")
+  : "";
 
 const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "on" },
@@ -24,7 +27,7 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https://flagcdn.com https://assets.leetcode.com https://leetcode.com",
       "font-src 'self' data:",
-      "connect-src 'self' https://api.github.com https://va.vercel-scripts.com https://vitals.vercel-insights.com",
+      `connect-src 'self' https://api.github.com https://va.vercel-scripts.com https://vitals.vercel-insights.com ${realtimeOrigin}`,
       "frame-ancestors 'self'",
       "base-uri 'self'",
       "form-action 'self'",

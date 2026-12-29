@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { LiveVisitorCount } from "@/components/landing/live-visitor-count";
 
 let pageVisitRequest: Promise<number | null> | undefined;
 
@@ -68,6 +69,7 @@ export function VisitorCounterOdometer() {
     >
       <span className="whitespace-nowrap">
         Hi, you are <span className="font-semibold tabular-nums text-foreground">#{count}</span> visitor.
+        <LiveVisitorCount />
       </span>
     </div>
   );

@@ -1,5 +1,12 @@
 # Visitor analytics deployment
 
+The app uses `DATABASE_URL` for its visitor counter and
+`NEON_REALTIME_URL` and `NEON_REALTIME_SECRET` for live counter updates.
+Configure these as server-side environment variables on the application host;
+do not expose the Realtime secret to the browser. The public counter remains
+available if Realtime is unavailable. The Realtime service must allow the
+application's browser origin.
+
 The public `/api/analytics` endpoint returns aggregate visitor counts only.
 The latest visitor's city, region, country, coordinates and visit time are
 available through `/api/admin/analytics`, which uses the existing analytics
