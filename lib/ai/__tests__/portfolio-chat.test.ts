@@ -199,22 +199,22 @@ describe("Gemini provider config helpers", () => {
     );
   });
 
-  it("builds a grounded system prompt containing all nine projects", () => {
+  it("builds a grounded system prompt containing all four resume projects", () => {
     const prompt = getPortfolioSystemPrompt();
     for (const title of [
-      "AstraDB",
-      "MeshPay",
-      "DeepTrace",
-      "Podcast Buddy",
-      "RailGaadi",
-      "PDFly",
-      "ReadmeHub",
-      "ChatWrapped",
-      "Tale",
+      "StudentStack",
+      "ULPF",
+      "Payment Gateway Checker",
+      "LegalMind",
     ]) {
       assert.match(prompt, new RegExp(title));
     }
-    assert.match(prompt, /Projects \(9 total\)/);
+    assert.match(prompt, /Projects \(4 total\)/);
+    assert.match(prompt, /Shrey Tripathi/);
+    assert.match(prompt, /Goel Institute of Technology and Management/);
+    assert.match(prompt, /Major Certification in Artificial Intelligence/);
+    assert.match(prompt, /600\+ perks/);
+    assert.doesNotMatch(prompt, /Suman Dey|MindBrain/);
   });
 });
 

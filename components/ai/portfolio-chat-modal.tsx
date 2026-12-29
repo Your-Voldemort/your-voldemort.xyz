@@ -35,24 +35,24 @@ export interface PortfolioChatModalProps {
 
 const STARTER_PROMPTS = [
   {
-    label: "AstraDB architecture",
+    label: "StudentStack",
     prompt:
-      "Walk through AstraDB's C++17 architecture, ANN indices, and local RAG pipeline.",
+      "What does StudentStack do and how was it built?",
   },
   {
-    label: "MindBrain internship",
+    label: "Frontend leadership",
     prompt:
-      "What did Suman build during his AI/ML internship at MindBrain Innovation?",
+      "What were Shrey's responsibilities at Katagoge?",
   },
   {
-    label: "Live deployed projects",
+    label: "AI projects",
     prompt:
-      "Which of Suman's portfolio projects are deployed live right now, and what does each do?",
+      "Tell me about Shrey's AI projects.",
   },
   {
     label: "Core technical stack",
     prompt:
-      "Summarize Suman's technical stack across languages, web frameworks, and AI tooling.",
+      "Summarize Shrey's technical stack across languages, web frameworks, and AI tooling.",
   },
 ] as const;
 
@@ -361,7 +361,7 @@ export function PortfolioChatModal({
           </div>
 
           <DialogDescription className="text-xs leading-snug text-muted-foreground sm:text-sm">
-            Ask about Suman Dey&apos;s projects, architecture, internship, and
+            Ask about Shrey Tripathi&apos;s projects, architecture, experience, and
             technical stack
           </DialogDescription>
         </DialogHeader>
@@ -381,8 +381,8 @@ export function PortfolioChatModal({
                   Grounded in verified portfolio data
                 </p>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  Ask anything about Suman Dey&apos;s projects, architecture
-                  trade-offs, internship work, and stack. Conversation history
+                  Ask anything about Shrey Tripathi&apos;s projects, architecture
+                  details, experience, and stack. Conversation history
                   stays in memory for this session and resets when you refresh.
                 </p>
               </div>
@@ -510,7 +510,7 @@ export function PortfolioChatModal({
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
               onKeyDown={handleComposerKeyDown}
-              placeholder="Ask about Suman's work"
+              placeholder="Ask about Shrey's work"
               aria-label="Message the portfolio assistant"
               disabled={isBusy}
               className="max-h-30 min-h-9 flex-1 resize-none bg-transparent px-1.5 py-1.5 text-sm leading-relaxed text-foreground placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"

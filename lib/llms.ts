@@ -7,6 +7,7 @@
  */
 
 import { experience } from "@/config/experience";
+import { education } from "@/config/education";
 import { heroConfig } from "@/config/hero";
 import { getProjectCaseStudy } from "@/config/project-case-studies";
 import { siteConfig } from "@/config/site";
@@ -27,10 +28,7 @@ function oneLine(input: string): string {
 
 function introLine(): string {
   const { personal } = siteConfig;
-  const primary = experience[0];
-  const roleLine = primary
-    ? `${oneLine(primary.role)} at ${oneLine(primary.company)}, based in ${personal.location.label}.`
-    : `Software developer based in ${personal.location.label}.`;
+  const roleLine = `Full stack developer based in ${personal.location.label}.`;
   return `${roleLine} ${oneLine(heroConfig.description)}`;
 }
 
@@ -180,13 +178,26 @@ export async function buildLlmsFullTxt(): Promise<string> {
     sections.push(
       `### ${oneLine(item.role)}, ${oneLine(item.company)} (${oneLine(item.duration)})`,
       "",
-      `- Location: ${oneLine(item.location)} (${oneLine(item.workType)})`,
-      `- Company URL: ${item.companyUrl}`,
       ...(item.highlights ?? []).map((h) => `- ${dedash(h)}`),
       `- Stack: ${item.stack.join(", ")}`,
       "",
     );
   }
+
+  sections.push(
+    "## Education",
+    "",
+    `${education.degree}, ${education.institution} (${education.duration}).`,
+    `- Location: ${education.location}`,
+    `- Coursework: ${education.coursework.join(", ")}`,
+    "",
+    "## Certifications",
+    "",
+    ...siteConfig.certifications.items.map(
+      (item) => `- ${item.title}, ${item.domain}${item.date ? ` (${item.date})` : ""}`,
+    ),
+    "",
+  );
 
   sections.push("## Projects", "", ...projectFullBlocks());
 

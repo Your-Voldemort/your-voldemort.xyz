@@ -6,6 +6,7 @@
  */
 
 import { experience } from "@/config/experience";
+import { education } from "@/config/education";
 import { heroConfig } from "@/config/hero";
 import { getProjectCaseStudy } from "@/config/project-case-studies";
 import { aboutItems, siteConfig } from "@/config/site";
@@ -33,11 +34,11 @@ export interface PortfolioPersonalKnowledge {
 
 export interface PortfolioExperienceKnowledge {
   company: string;
-  companyUrl: string;
+  companyUrl?: string;
   role: string;
   duration: string;
-  location: string;
-  workType: string;
+  location?: string;
+  workType?: string;
   highlights: readonly string[];
   stack: readonly string[];
 }
@@ -63,8 +64,8 @@ export interface PortfolioProjectKnowledge {
   canonicalUrl: string;
   githubUrl?: string;
   liveUrl?: string;
-  deploymentStatus: ProjectDeploymentStatus;
-  completionStatus: ProjectCompletionStatus;
+  deploymentStatus?: ProjectDeploymentStatus;
+  completionStatus?: ProjectCompletionStatus;
   lastUpdated?: string;
   techStack: readonly string[];
   architectureOverview: readonly string[];
@@ -84,6 +85,8 @@ export interface PortfolioKnowledgeBase {
   skills: readonly PortfolioSkillCategoryKnowledge[];
   projects: readonly PortfolioProjectKnowledge[];
   contacts: readonly PortfolioContactKnowledge[];
+  education: typeof education;
+  certifications: readonly { title: string; domain: string; date?: string }[];
 }
 
 function dedash(input: string): string {
@@ -113,11 +116,8 @@ function buildPersonalKnowledge(): PortfolioPersonalKnowledge {
 function buildExperienceKnowledge(): readonly PortfolioExperienceKnowledge[] {
   return experience.map((item) => ({
     company: cleanText(item.company),
-    companyUrl: item.companyUrl,
     role: cleanText(item.role),
     duration: cleanText(item.duration),
-    location: cleanText(item.location),
-    workType: cleanText(item.workType),
     highlights: item.highlights.map(cleanText),
     stack: [...item.stack],
   }));
@@ -139,11 +139,8 @@ function buildProjectsKnowledge(): readonly PortfolioProjectKnowledge[] {
     const caseStudy = getProjectCaseStudy(project.id);
     const liveUrl = project.liveUrl ?? caseStudy?.links?.liveUrl;
     const githubUrl = project.githubUrl ?? caseStudy?.links?.githubUrl;
-    const deploymentStatus: ProjectDeploymentStatus =
-      caseStudy?.metadata?.deploymentStatus ??
-      (liveUrl ? "deployed" : "not-deployed");
-    const completionStatus: ProjectCompletionStatus =
-      caseStudy?.metadata?.completionStatus ?? "completed";
+    const deploymentStatus = caseStudy?.metadata?.deploymentStatus ?? (liveUrl ? "deployed" : undefined);
+    const completionStatus = caseStudy?.metadata?.completionStatus;
 
     return {
       id: project.id,
@@ -201,6 +198,8 @@ export function getPortfolioKnowledgeBase(): PortfolioKnowledgeBase {
       skills: buildSkillsKnowledge(),
       projects: buildProjectsKnowledge(),
       contacts: buildContactsKnowledge(),
+      education,
+      certifications: siteConfig.certifications.items,
     };
   }
   return cachedKnowledgeBase;
@@ -241,13 +240,24 @@ export function formatPortfolioKnowledgeForPrompt(
   for (const item of kb.experience) {
     lines.push(
       `### ${item.role} at ${item.company} (${item.duration})`,
-      `- Location: ${item.location} (${item.workType})`,
-      `- Company URL: ${item.companyUrl}`,
       `- Stack: ${item.stack.join(", ")}`,
       ...item.highlights.map((highlight) => `- ${highlight}`),
       "",
     );
   }
+
+  lines.push(
+    "## Education",
+    `- ${kb.education.degree}, ${kb.education.institution} (${kb.education.duration})`,
+    `- Location: ${kb.education.location}`,
+    `- Coursework: ${kb.education.coursework.join(", ")}`,
+    "",
+    "## Certifications",
+    ...kb.certifications.map((item) =>
+      `- ${item.title}, ${item.domain}${item.date ? ` (${item.date})` : ""}`,
+    ),
+    "",
+  );
 
   lines.push("## Technical Skills");
   for (const category of kb.skills) {
@@ -263,7 +273,7 @@ export function formatPortfolioKnowledgeForPrompt(
       `- Tagline: ${project.tagline}`,
       `- Description: ${project.description}`,
       `- Category: ${project.category}`,
-      `- Deployment status: ${project.deploymentStatus}`,
+      `- Deployment status: ${project.deploymentStatus ?? "unverified"}`,
       `- Portfolio page: ${project.canonicalUrl}`,
     );
     if (project.githubUrl) {
@@ -284,6 +294,9 @@ export function formatPortfolioKnowledgeForPrompt(
           .map((c) => `${c.category}: ${c.summary}`)
           .join(" | ")}`,
       );
+    }
+    for (const feature of project.keyFeatures) {
+      lines.push(`- Feature: ${feature}`);
     }
     lines.push("");
   }
