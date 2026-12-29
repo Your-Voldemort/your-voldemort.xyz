@@ -70,3 +70,7 @@ advisor-plans/
 agents.md
 _bmad-output/*
 _bmad/*
+.archify/*
+.impeccable/*
+.next/*
+.neon
