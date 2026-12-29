@@ -4,7 +4,6 @@ import { FrameGutters } from "@/components/shared/frame-gutters";
 import { SiteHeader } from "@/components/shared/site-header";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { experience } from "@/config/experience";
 import { heroConfig } from "@/config/hero";
 import { siteConfig } from "@/config/site";
 import { skillsConfig } from "@/config/skills";
@@ -121,7 +120,6 @@ export const metadata: Metadata = {
   },
 };
 
-const primaryExperience = experience[0];
 
 const knowsAbout = [...skillsConfig]
   .filter((skill) => skill.enabled !== false && skill.category !== "all")
@@ -177,16 +175,7 @@ const jsonLd = {
       "@id": `${siteConfig.meta.url}/#person`,
       name: siteConfig.personal.fullName,
       url: siteConfig.meta.url,
-      ...(primaryExperience
-        ? {
-            jobTitle: primaryExperience.role,
-            worksFor: {
-              "@type": "Organization",
-              name: primaryExperience.company,
-              url: primaryExperience.companyUrl,
-            },
-          }
-        : {}),
+      jobTitle: "Full Stack Developer",
       description: heroConfig.description,
       knowsAbout,
       sameAs,

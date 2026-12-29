@@ -14,28 +14,36 @@ import { DiJava } from "react-icons/di";
 import { FaSearch } from "react-icons/fa";
 import {
   SiBun,
+  SiC,
   SiCmake,
   SiCplusplus,
   SiCss,
   SiDocker,
+  SiDjango,
   SiExpress,
   SiFastapi,
+  SiFlask,
   SiGit,
   SiGithubactions,
   SiHtml5,
   SiLangchain,
+  SiLinux,
   SiMongodb,
   SiMysql,
   SiNetlify,
   SiNodedotjs,
+  SiNumpy,
+  SiPandas,
   SiPostgresql,
   SiPostman,
   SiPython,
   SiSwagger,
+  SiSupabase,
   SiVercel,
   SiZedindustries,
 } from "react-icons/si";
 import { TbBrain, TbDatabase, TbPrompt, TbSparkles, TbTopologyStar3 } from "react-icons/tb";
+import { VscVscode } from "react-icons/vsc";
 
 type IconProps = { size: string };
 
@@ -53,6 +61,14 @@ function adapt(
 }
 
 const skillIconMap: Record<SkillIcon, ComponentType<IconProps>> = {
+  c: adapt(SiC),
+  flask: adapt(SiFlask),
+  django: adapt(SiDjango),
+  supabase: adapt(SiSupabase),
+  pandas: adapt(SiPandas),
+  numpy: adapt(SiNumpy),
+  linux: adapt(SiLinux),
+  vscode: adapt(VscVscode),
   javascript: JSIcon,
   typescript: TSIcon,
   python: adapt(SiPython),

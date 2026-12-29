@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { education } from "@/config/education";
 
 export function Education() {
@@ -12,13 +11,6 @@ export function Education() {
       </h2>
       <article className="flex flex-col gap-4 px-6 py-4">
         <div className="flex items-start gap-3">
-          <Image
-            src={education.logo}
-            alt={`${education.institution} logo`}
-            width={40}
-            height={40}
-            className="size-10 shrink-0 rounded-md object-contain"
-          />
           <div className="min-w-0 flex-1">
             <p className="text-sm font-medium text-foreground">
               {education.institution}
@@ -28,12 +20,6 @@ export function Education() {
               <span>{education.duration}</span>
               <span aria-hidden="true">·</span>
               <span>{education.location}</span>
-              <span
-                className="inline-flex items-center rounded-md border border-dashed px-1.5 py-0.5 text-[10px] tracking-wide text-muted-foreground"
-                aria-label={`CGPA ${education.cgpa}`}
-              >
-                CGPA {education.cgpa}
-              </span>
             </p>
           </div>
         </div>

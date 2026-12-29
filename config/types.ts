@@ -147,6 +147,14 @@ export interface SkillItem {
 }
 
 export type SkillIcon =
+  | "c"
+  | "flask"
+  | "django"
+  | "supabase"
+  | "pandas"
+  | "numpy"
+  | "linux"
+  | "vscode"
   | "javascript"
   | "typescript"
   | "python"
@@ -427,7 +435,7 @@ export interface Book {
 
 export interface Certification {
   id: string;
-  url: string;
+  url?: string;
   title: string;
   domain: string;
   date?: string;

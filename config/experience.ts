@@ -1,17 +1,21 @@
 export const experience = [
   {
-    company: "MindBrain Innovation Pvt. Ltd.",
-    companyUrl: "https://mindbrain.co.in",
-    logo: "/experience/mindbrain.png",
-    role: "AI/ML Intern",
-    duration: "June 2026 – July 2026",
-    location: "Bhubaneswar, Odisha",
-    workType: "Onsite",
+    company: "Katagoge",
+    role: "Head of Frontend Engineering",
+    duration: "Jan 2026 - Jul 2026",
     highlights: [
-      "Developed a Python-based multi-agent system using LangGraph, with Research, Code, and Document agents and FAISS-based retrieval for contextual information processing.",
-      "Built a Python MCP server using the MCP SDK and STDIO transport, exposing tools for integration with Claude Desktop and LangChain applications.",
-      "Developed an automated news-to-podcast pipeline integrating Gemini, Edge TTS, and FFmpeg for dialogue generation, speech synthesis, and audio processing.",
+      "Owned frontend implementation, design systems and component standards, defined frontend architecture, managed contributors, and collaborated with the CPO and backend engineering on delivery.",
     ],
-    stack: ["LangGraph", "FAISS", "Python", "MCP SDK", "Claude Desktop", "LangChain", "Gemini", "Edge TTS", "FFmpeg"],
+    stack: ["Frontend architecture", "Design systems", "UX"],
+  },
+  {
+    company: "Independent / Freelance",
+    role: "Freelance Full Stack Developer",
+    duration: "2025 - Present",
+    highlights: [
+      "Developed end-to-end web applications with frontend, backend, and SQL/NoSQL database integration.",
+      "Designed REST-style APIs, scalable backend logic, and client-driven features.",
+    ],
+    stack: ["Frontend", "Backend", "SQL/NoSQL", "REST APIs"],
   },
 ];

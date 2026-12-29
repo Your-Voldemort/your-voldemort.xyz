@@ -1,5 +1,4 @@
 import { GithubActivity } from "@/components/landing/github-activity";
-import { LeetcodeActivity } from "@/components/landing/leetcode-activity";
 
 export function Activity() {
   return (
@@ -11,7 +10,6 @@ export function Activity() {
         Activity
       </h2>
       <GithubActivity />
-      <LeetcodeActivity />
     </section>
   );
 }

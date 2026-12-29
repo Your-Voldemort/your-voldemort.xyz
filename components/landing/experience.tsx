@@ -1,7 +1,5 @@
-import Image from "next/image";
 import type { ComponentType } from "react";
 import { experience } from "@/config/experience";
-import { cn } from "@/lib/utils";
 import {
   SiClaude,
   SiFfmpeg,
@@ -91,34 +89,13 @@ export function Experience() {
             className="flex flex-col gap-4"
           >
             <div className="flex items-start gap-3">
-              <Image
-                src={item.logo}
-                alt={`${item.company} logo`}
-                width={40}
-                height={40}
-                className="size-10 shrink-0 rounded-md object-contain"
-              />
               <div className="min-w-0 flex-1">
-                <a
-                  href={item.companyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-medium text-foreground underline decoration-dashed underline-offset-4 transition-colors hover:text-primary"
-                >
+                <p className="text-sm font-medium text-foreground">
                   {item.company}
-                </a>
+                </p>
                 <p className="mt-0.5 text-sm text-foreground">{item.role}</p>
                 <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-muted-foreground">
                   <span>{item.duration}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{item.location}</span>
-                  <span
-                    className={cn(
-                      "inline-flex items-center rounded-md border border-dashed px-1.5 py-0.5 text-[10px] tracking-wide text-muted-foreground",
-                    )}
-                  >
-                    {item.workType}
-                  </span>
                 </p>
               </div>
             </div>
